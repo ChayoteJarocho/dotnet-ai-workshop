@@ -11,5 +11,7 @@ public class ManualSemanticSearch
             new OllamaEmbeddingGenerator(new Uri("http://127.0.0.1:11434"), modelId: "all-minilm");
 
         // TODO: Add your code here
+        var titlesWithEmbeddings = await embeddingGenerator.GenerateAndZipAsync(TestData.DocumentTitles.Values);
+        Console.WriteLine($"Got {titlesWithEmbeddings.Length} title-embedding pairs");
     }
 }

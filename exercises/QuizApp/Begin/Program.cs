@@ -10,7 +10,10 @@ var builder = WebApplication.CreateBuilder(args);
 //  - It can be any IChatClient implementation, for example AzureOpenAIClient or OllamaChatClient
 //  - See instructions for sample code
 
+IChatClient innerChatClient = new OllamaChatClient(new Uri("http://127.0.0.1:11434"), "llama3.1");
+
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddChatClient(innerChatClient);
 
 var app = builder.Build();
 
